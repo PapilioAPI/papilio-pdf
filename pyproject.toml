@@ -1,46 +1,46 @@
 [build-system]
-requires = ["hatchling>=1.32,<2"]
+requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
 name = "papilio-pdf"
 version = "0.1.0.dev0"
 description = "PDF creation, editing, rendering and signing"
-readme = "README.md"
 requires-python = ">=3.11"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = []
+dependencies = ["papilio-files==0.1.0.dev0", "pypdf[crypto]>=6,<8"]
+
+[project.optional-dependencies]
+pdf-edit = ["papilio-image==0.1.0.dev0", "pymupdf>=1.26,<3", "pikepdf>=10,<11", "Pillow>=11,<14"]
+sign = ["pyhanko>=0.33,<1"]
+render = ["papilio-image==0.1.0.dev0", "pypdfium2>=4.30,<6", "Pillow>=11,<14"]
+ocr = ["papilio-pdf[render]", "tesserocr>=2.9,<3"]
+all = ["papilio-pdf[pdf-edit,render,ocr,sign]"]
+
+[dependency-groups]
+test = ["papilio-image==0.1.0.dev0", "pytest>=9,<10", "anyio>=4.12,<5"]
+dev = ["ruff>=0.15,<1", "pyright>=1.1.390,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["papilio_pdf"]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E","F","I"]
+[tool.pyright]
+include = ["papilio_pdf", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-pdf"
+Documentation = "https://github.com/PapilioAPI/papilio-pdf/tree/main/docs"
 Issues = "https://github.com/PapilioAPI/papilio-pdf/issues"
 
-[dependency-groups]
-test = ["pytest>=9,<10"]
-dev = [
-    { include-group = "test" },
-    "pyright>=1.1.390,<2",
-    "ruff>=0.15,<1",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/papilio_pdf"]
-
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "assets", "LICENSE", "README.md", "README.fa.md", "pyproject.toml"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--import-mode=importlib --strict-markers"
-
-[tool.ruff]
-target-version = "py311"
-
-[tool.ruff.lint]
-select = ["E", "F", "I"]
-
-[tool.pyright]
-include = ["src", "tests"]
-pythonVersion = "3.11"
-typeCheckingMode = "strict"
+only-include = ["papilio_pdf", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
