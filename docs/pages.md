@@ -64,7 +64,7 @@ the language data yourself. No model is downloaded at runtime.
 
 ~~~python
 import papilio_pdf as pdf
-from papilio_documents import docx, xlsx
+from papilio_docs import docx, xlsx
 
 text = pdf.ocr("scan.pdf", page=0, language="eng", data_dir="/data/tessdata")
 with docx.edit("template.docx", "letter.docx") as doc:
