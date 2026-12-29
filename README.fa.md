@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio PDF">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio PDF">
   </picture>
   <h1>Papilio PDF</h1>
 </div>
@@ -12,9 +12,9 @@
 
 برای خواندن و ترکیب PDF نصب پایه کافی است. ویرایش، رندر، امضا و OCR افزونه‌های مستقلی دارند.
 
-## نصب از سورس
+## نصب از کد محلی
 
-نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
 
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" "papilio-image @ git+https://github.com/PapilioAPI/papilio-image.git@main" ".[pdf-edit]"
@@ -46,5 +46,9 @@ with TemporaryDirectory() as folder:
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" ".[sign]"
 ```
+
+## بسته‌های مرتبط
+
+[`papilio-files`](https://github.com/PapilioAPI/papilio-files) · [`papilio-docs`](https://github.com/PapilioAPI/papilio-docs) · [`papilio-image`](https://github.com/PapilioAPI/papilio-image) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
 [راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-pdf/issues)

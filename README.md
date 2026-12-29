@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio PDF">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio PDF">
   </picture>
   <h1>Papilio PDF</h1>
 </div>
@@ -12,9 +12,9 @@ Extract content and attachments, edit pages, render previews, optimize documents
 
 Read and combine PDFs with the base install. Editing, rendering, signing and OCR have separate extras.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" "papilio-image @ git+https://github.com/PapilioAPI/papilio-image.git@main" ".[pdf-edit]"
@@ -46,5 +46,9 @@ Example installation
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" ".[sign]"
 ```
+
+## Related packages
+
+[`papilio-files`](https://github.com/PapilioAPI/papilio-files) · [`papilio-docs`](https://github.com/PapilioAPI/papilio-docs) · [`papilio-image`](https://github.com/PapilioAPI/papilio-image) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-pdf/issues)
