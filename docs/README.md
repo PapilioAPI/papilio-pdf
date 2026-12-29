@@ -20,8 +20,8 @@ with TemporaryDirectory() as folder:
 
 ## Optional dependencies
 
-- `pdf-edit` — `papilio-image==0.1.0.dev0`, `pymupdf>=1.26,<3`, `pikepdf>=10,<11`, `Pillow>=11,<14`
+- `pdf-edit` — `papilio-image==0.1.0`, `pymupdf>=1.26,<3`, `pikepdf>=10,<11`, `Pillow>=11,<14`
 - `sign` — `pyhanko>=0.33,<1`
-- `render` — `papilio-image==0.1.0.dev0`, `pypdfium2>=4.30,<6`, `Pillow>=11,<14`
+- `render` — `papilio-image==0.1.0`, `pypdfium2>=4.30,<6`, `Pillow>=11,<14`
 - `ocr` — `papilio-pdf[render]`, `tesserocr>=2.9,<3`
 - `all` — `papilio-pdf[pdf-edit,render,ocr,sign]`

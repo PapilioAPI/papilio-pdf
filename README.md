@@ -1,30 +1,39 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="1120" alt="Papilio PDF">
+    <img src="assets/banner-light.svg" width="540" alt="Papilio PDF">
   </picture>
   <h1>Papilio PDF</h1>
+  <p dir="ltr">
+    <a href="https://github.com/PapilioAPI/papilio-pdf/blob/main/CHANGELOG.md"><img alt="Repository version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-2458B8"></a>
+    <a href="https://pypi.org/project/papilio-pdf/"><img alt="PyPI" src="https://img.shields.io/pypi/v/papilio-pdf?color=2458B8"></a>
+    <a href="https://t.me/papilio_framework"><img alt="Papilio Telegram channel" src="https://img.shields.io/badge/Telegram-Papilio-26A5E4?logo=telegram&amp;logoColor=white"></a>
+    <a href="https://pypi.org/project/papilio-pdf/"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=white"></a>
+    <a href="https://github.com/PapilioAPI/papilio-pdf/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
+  </p>
+  <p>
+    <a href="https://github.com/PapilioAPI/papilio-pdf/tree/main/docs">Documentation</a> ·
+    <a href="https://github.com/PapilioAPI/papilio-pdf/releases">Releases</a> ·
+    <a href="https://github.com/PapilioAPI/papilio-pdf/blob/main/CHANGELOG.md">Changelog</a> ·
+    <a href="https://github.com/PapilioAPI/papilio-pdf/blob/main/CONTRIBUTING.md">Contributing</a> ·
+    <a href="https://github.com/PapilioAPI/papilio-pdf/issues">Issues</a> ·
+    <a href="https://github.com/PapilioAPI/papilio-pdf/blob/main/README.fa.md">فارسی</a>
+  </p>
 </div>
-
-[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
 Extract content and attachments, edit pages, render previews, optimize documents and sign PDFs.
 
 Read and combine PDFs with the base install. Editing, rendering, signing and OCR have separate extras.
 
-## Install from a checkout
-
-Python >=3.11 · Run from the repository root in a virtual environment.
+## Installation
 
 ```sh
-python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" "papilio-image @ git+https://github.com/PapilioAPI/papilio-image.git@main" ".[pdf-edit]"
+python -m pip install "papilio-pdf[pdf-edit]"
 ```
 
-For the example below • `pdf-edit`
+## Quickstart
 
-Git installs the related packages from their main branches. Pin each reference to a commit for reproducible builds.
-
-## Example
+Create a PDF in a temporary directory, read back its first page and check the extracted text. No external PDF viewer is required.
 
 ```python
 from pathlib import Path
@@ -41,14 +50,23 @@ with TemporaryDirectory() as folder:
 
 `pdf-edit`, `sign`, `render`, `ocr`, `all`
 
-Example installation
-
 ```sh
-python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" ".[sign]"
+python -m pip install "papilio-pdf[sign]"
 ```
+
+## Guides
+
+- [PDF pages and editing](https://github.com/PapilioAPI/papilio-pdf/blob/main/docs/pages.md)
+- [PDF quality](https://github.com/PapilioAPI/papilio-pdf/blob/main/docs/quality.md)
 
 ## Related packages
 
 [`papilio-files`](https://github.com/PapilioAPI/papilio-files) · [`papilio-docs`](https://github.com/PapilioAPI/papilio-docs) · [`papilio-image`](https://github.com/PapilioAPI/papilio-image) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
-[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-pdf/issues)
+## License
+
+This project is distributed under the [MIT License](https://github.com/PapilioAPI/papilio-pdf/blob/main/LICENSE).
+
+---
+
+[Architecture](https://github.com/PapilioAPI/papilio-pdf/blob/main/ARCHITECTURE.md) · [Contributing](https://github.com/PapilioAPI/papilio-pdf/blob/main/CONTRIBUTING.md) · [Security](https://github.com/PapilioAPI/papilio-pdf/blob/main/SECURITY.md)
